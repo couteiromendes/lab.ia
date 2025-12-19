@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+
+  --primary: 263 70% 50%;
+  --primary-foreground: 210 40% 98%;
+
+  --secondary: 240 3.7% 15.9%;
+  --secondary-foreground: 0 0% 98%;
+
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+
+  --accent: 263 70% 50%;
+  --accent-foreground: 210 40% 98%;
+
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  --ring: 240 4.9% 83.9%;
+
+  --radius: 0.75rem;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Space Grotesk', sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/30 selection:text-primary-foreground;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-muted rounded-full hover:bg-muted-foreground/50 transition-colors;
+}
+
+/* Markdown Styles */
+.prose-custom {
+  @apply text-foreground/90 max-w-none;
+}
+.prose-custom h1 {
+  @apply text-3xl font-display font-bold mt-8 mb-4 text-foreground;
+}
+.prose-custom h2 {
+  @apply text-2xl font-display font-semibold mt-6 mb-3 text-foreground;
+}
+.prose-custom p {
+  @apply leading-7 mb-4 text-muted-foreground;
+}
+.prose-custom code {
+  @apply font-mono bg-muted px-1.5 py-0.5 rounded text-sm text-primary;
+}
+.prose-custom pre {
+  @apply bg-secondary/50 p-4 rounded-xl overflow-x-auto my-4 border border-border/50;
+}
+.prose-custom pre code {
+  @apply bg-transparent p-0 text-foreground text-sm;
+}
+.prose-custom ul {
+  @apply list-disc list-outside ml-6 mb-4 space-y-1 text-muted-foreground;
+}
+.prose-custom strong {
+  @apply text-foreground font-semibold;
+}
+
+/* Glassmorphism */
+.glass {
+  @apply bg-background/80 backdrop-blur-md border border-white/5;
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
